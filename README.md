@@ -42,7 +42,7 @@ Yes. Deactivating the plugin restores normal image size generation. If you alrea
 
 ## Related Project
 
-This plugin is one of the six origin projects of [Omni Webmaster & SEO Suite](https://github.com/ivanusto/omni-webmaster-seo-suite) — an all-in-one webmaster toolkit that consolidates and optimizes the author's standalone plugins, adding Meta Pixel tracking and monthly post data export on top.
+This plugin is one of the six origin projects of [Omni Webmaster & SEO Suite](https://github.com/ivanusto/omni-webmaster-seo-suite), an all-in-one webmaster toolkit that consolidates and optimizes the author's standalone plugins, adding Meta Pixel tracking and monthly post data export on top.
 
 ## License / 授權條款
 

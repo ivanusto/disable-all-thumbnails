@@ -2,9 +2,9 @@
 Contributors: ivanlin
 Tags: images, thumbnails, media, optimization, performance
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://yblog.org
@@ -58,11 +58,15 @@ Disable All Thumbnails 是一個簡單但功能強大的 WordPress 外掛，讓�
 
 == Changelog ==
 
+= 1.3.1 =
+* 已針對 WordPress 7.2 測試。7.2 的媒體庫格狀檢視、新增媒體檔案頁與媒體視窗也改走用戶端處理流程；已停用的尺寸不會出現在 REST 回應的 `missing_image_sizes`，瀏覽器就不會產生它們。
+* 移除外掛標頭中重複的「Tested up to」，只保留在 readme。
+
 = 1.3.0 =
-* 修正：WordPress 7.1 仍會重新產生已停用的尺寸。有兩條路徑是向 `wp_get_missing_image_subsizes()` 詢問還缺哪些尺寸，完全略過 `intermediate_image_sizes_advanced` 濾鏡：一是行之有年的上傳後補產機制，二是 7.1 的用戶端媒體處理——瀏覽器從 REST 回應讀取缺少清單，在本機產生後再回傳。現在外掛也會過濾這份清單，兩條路徑都不會讓停用的尺寸復活。
-* 修正：批次刪除現在會保留 WordPress 7.1 存放在主圖旁的伴隨檔案——`original_image`（縮放前的原始上傳檔）、`source_image`（例如 JPEG 的來源 HEIC）以及 `animated_video` / `animated_video_poster`（動態 GIF 轉出的影片與首格）。7.1 可能把同一個實體檔案登記在多個尺寸名稱下，因此某個尺寸項目可能直接指向這些檔案，刪掉就會讓附件指向不存在的檔案。現在尺寸項目照樣移除，但共用的檔案會留下。
+* 修正：WordPress 7.1 仍會重新產生已停用的尺寸。有兩條路徑是向 `wp_get_missing_image_subsizes()` 詢問還缺哪些尺寸，完全略過 `intermediate_image_sizes_advanced` 濾鏡：一是行之有年的上傳後補產機制，二是 7.1 的用戶端媒體處理：瀏覽器從 REST 回應讀取缺少清單，在本機產生後再回傳。現在外掛也會過濾這份清單，兩條路徑都不會讓停用的尺寸復活。
+* 修正：批次刪除現在會保留 WordPress 7.1 存放在主圖旁的伴隨檔案：`original_image`（縮放前的原始上傳檔）、`source_image`（例如 JPEG 的來源 HEIC）以及 `animated_video` / `animated_video_poster`（動態 GIF 轉出的影片與首格）。7.1 可能把同一個實體檔案登記在多個尺寸名稱下，因此某個尺寸項目可能直接指向這些檔案，刪掉就會讓附件指向不存在的檔案。現在尺寸項目照樣移除，但共用的檔案會留下。
 * 修正：設定頁對內建的 1536x1536 與 2048x2048 尺寸完全不顯示尺寸數值。WordPress 是用 `add_image_size()` 註冊它們，從不建立設定頁所讀取的 `*_size_w` / `*_size_h` 選項。尺寸數值改由 `wp_get_registered_image_subsizes()` 取得，並保留核心命名所依據的固定尺寸作為後備，以因應停用後它們被移出註冊表的情況。
-* 修正：沒有限制的那一軸現在顯示「auto」而非「0px」，所以 Medium Large 會顯示為 `768px × auto`——它是寬 768px、高度依比例自適應。乘號也不再顯示成 `&times;` 字面文字。
+* 修正：沒有限制的那一軸現在顯示「auto」而非「0px」，所以 Medium Large 會顯示為 `768px × auto`，它是寬 768px、高度依比例自適應。乘號也不再顯示成 `&times;` 字面文字。
 * 已針對 WordPress 7.1 測試。
 
 = 1.2.0 =

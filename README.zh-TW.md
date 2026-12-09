@@ -42,7 +42,7 @@
 
 ## 相關專案
 
-本外掛是 [Omni Webmaster & SEO Suite](https://github.com/ivanusto/omni-webmaster-seo-suite) 的六個起源專案之一——該套件整合並最佳化作者的多個獨立外掛，並額外加入 Meta Pixel 追蹤與文章數據匯出功能。
+本外掛是 [Omni Webmaster & SEO Suite](https://github.com/ivanusto/omni-webmaster-seo-suite) 的六個起源專案之一，該套件整合並最佳化作者的多個獨立外掛，並額外加入 Meta Pixel 追蹤與文章數據匯出功能。
 
 ## 授權條款
 

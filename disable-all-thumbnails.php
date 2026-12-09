@@ -3,7 +3,7 @@
  * Plugin Name: Disable All Thumbnails
  * Plugin URI: https://yblog.org
  * Description: Prevent the generation of specific thumbnail formats to save disk space and improve performance. / 停用 WordPress 所有縮圖格式生成功能，優化網站空間使用並提升效能。
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: Ivan Lin
  * Author URI: https://yblog.org
  * License: GPLv2 or later
@@ -11,7 +11,6 @@
  * Text Domain: disable-all-thumbnails
  * Domain Path: /languages
  * Requires at least: 5.3
- * Tested up to: 7.1
  */
 
 // Exit if accessed directly.

@@ -2,9 +2,9 @@
 Contributors: ivanlin
 Tags: images, thumbnails, media, optimization, performance
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://yblog.org
@@ -57,6 +57,10 @@ Yes! It improves performance by:
 * Reducing backup file sizes.
 
 == Changelog ==
+
+= 1.3.1 =
+* Tested against WordPress 7.2, whose media library grid, Add New Media File page and media modals also upload through the client-side pipeline. Disabled sizes are left out of the REST `missing_image_sizes` list, so the browser never generates them.
+* Remove the duplicate "Tested up to" line from the plugin header; the readme is the only source.
 
 = 1.3.0 =
 * Fix: WordPress 7.1 regenerated disabled sizes anyway. Two code paths ask `wp_get_missing_image_subsizes()` what still needs generating and skip the `intermediate_image_sizes_advanced` filter entirely: the long-standing post-upload recovery pass, and 7.1's client-side media processing, where the browser reads the missing list from the REST response, generates those sizes locally and sideloads them back. The plugin now filters that list too, so a disabled size stays disabled in both paths.
